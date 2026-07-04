@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Деталі замовлення</title>
+
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+
+        body{
+            margin:0;
+            font-family:Arial,sans-serif;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+
+            background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+
+            color:white;
+        }
+
+        header{
+            background:rgba(0,0,0,.75);
+            backdrop-filter:blur(10px);
+
+            padding:15px 30px;
+
+            display:flex;
+            align-items:center;
+            gap:15px;
+
+            border-bottom:2px solid #00e5ff;
+
+            box-shadow:
+            0 0 15px #00e5ff,
+            0 0 30px #00e5ff33;
+        }
+
+        header img{
+            width:65px;
+            height:65px;
+            border-radius:12px;
+        }
+
+        header h1{
+            margin:0;
+
+            color:#00e5ff;
+
+            font-size:34px;
+
+            text-shadow:
+            0 0 5px #00e5ff,
+            0 0 15px #00e5ff,
+            0 0 30px #00e5ff;
+        }
+
+        main{
+            flex:1;
+            padding:35px;
+        }
+
+        h2{
+            text-align:center;
+
+            font-size:36px;
+
+            text-shadow:
+            0 0 10px #ff00ff,
+            0 0 20px #ff00ff66;
+        }
+
+        .order-card{
+            max-width:800px;
+            margin:auto;
+
+            background:rgba(15,15,30,.9);
+
+            border:1px solid #00e5ff;
+
+            border-radius:18px;
+
+            padding:30px;
+
+            box-shadow:
+            0 0 15px #00e5ff55,
+            0 0 35px #ff00ff22;
+        }
+
+        p{
+            color:#d7d7d7;
+        }
+
+        ul{
+            list-style:none;
+            padding:0;
+        }
+
+        li{
+            margin:12px 0;
+            padding:12px;
+
+            border-left:4px solid #00e5ff;
+
+            background:rgba(255,255,255,.05);
+
+            border-radius:8px;
+        }
+
+        strong{
+            color:#00e5ff;
+        }
+
+        button{
+            width:100%;
+
+            margin-top:20px;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:8px;
+
+            cursor:pointer;
+
+            font-size:16px;
+            font-weight:bold;
+
+            color:white;
+
+            background:
+            linear-gradient(
+            90deg,
+            #ff006e,
+            #ff3d3d);
+
+            transition:.3s;
+        }
+
+        button:hover{
+            transform:translateY(-2px);
+
+            box-shadow:
+            0 0 15px #ff006e,
+            0 0 25px #ff3d3d;
+        }
+
+        footer{
+            background:rgba(0,0,0,.6);
+
+            color:rgba(255,255,255,.35);
+
+            text-align:center;
+
+            padding:18px;
+
+            font-size:12px;
+
+            border-top:1px solid #00e5ff55;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="CyberPizza">
+    <h1>CyberPizza</h1>
+</header>
+
+{% include '_navigation.html' %}
+
+<main>
+
+<div class="order-card">
+
+    <h2>Ваше замовлення №{{ order.id }}</h2>
+
+    <p>Перелік позицій:</p>
+
+    <ul>
+        {% for name, quantity in order.order_list.items() %}
+            <li>{{ name }} — кількість: {{ quantity }}</li>
+        {% endfor %}
+    </ul>
+
+    <p><strong>Дата та час:</strong> {{ order.order_time }}</p>
+
+    <p><strong>Загальна сума:</strong> {{ total_price }} грн</p>
+
+    <form method="post" action="/cancel_order/{{ order.id }}">
+        <button type="submit">
+            Скасувати замовлення
+        </button>
+    </form>
+
+</div>
+
+</main>
+
+<footer>
+    CyberPizza © 2026 • Всі страви готуються з перевірених продуктів.
+    Контроль якості здійснюється відповідно до вимог
+    Держпродспоживслужби України.
+</footer>
+
+</body>
+</html>
+

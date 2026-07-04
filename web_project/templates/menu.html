@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Меню | CyberPizza</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.75);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid #00e5ff;
+            box-shadow: 0 0 15px #00e5ff, 0 0 30px #00e5ff33;
+        }
+
+        header img {
+            width: 65px;
+            height: 65px;
+            border-radius: 12px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #00e5ff;
+            font-size: 34px;
+            text-shadow: 0 0 5px #00e5ff, 0 0 15px #00e5ff;
+        }
+
+        main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 36px;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff66;
+        }
+
+        .menu-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(15, 15, 30, 0.9);
+            width: 290px;
+            padding: 18px;
+            border-radius: 18px;
+            border: 1px solid #00e5ff;
+            box-shadow: 0 0 15px #00e5ff55, 0 0 30px #ff00ff22;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px #ff00ff88, 0 0 35px #00e5ff66;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            color: #00e5ff;
+            text-shadow: 0 0 8px #00e5ff;
+        }
+
+        .card p {
+            color: #d0d0d0;
+            font-size: 14px;
+        }
+
+        .card a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .card button {
+            width: 100%;
+            background: linear-gradient(90deg, #ff00ff, #00e5ff);
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card button:hover {
+            box-shadow: 0 0 15px #ff00ff, 0 0 25px #00e5ff;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.6);
+            color: rgba(255,255,255,0.35);
+            text-align: center;
+            padding: 18px;
+            font-size: 12px;
+            border-top: 1px solid #00e5ff55;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="CyberPizza">
+    <h1>CyberPizza</h1>
+</header>
+
+<main>
+    <h2>Наше меню</h2>
+
+    <div class="menu-container">
+        {% for position in all_positions %}
+            <div class="card">
+                <img src="/static/menu/{{ position.file_name }}" alt="{{ position.name }}">
+                <h3>{{ position.name }}</h3>
+                <p>{{ position.ingredients }}</p>
+
+                <button>
+                    <a href="/position/{{ position.name }}">
+                        Оглянути детальніше
+                    </a>
+                </button>
+            </div>
+        {% endfor %}
+    </div>
+</main>
+
+<footer>
+    CyberPizza © 2026 • Всі страви готуються з перевірених продуктів.
+    Контроль якості здійснюється відповідно до вимог Держпродспоживслужби України.
+</footer>
+
+</body>
+</html>

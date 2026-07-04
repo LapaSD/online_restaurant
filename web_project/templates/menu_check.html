@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Перевірка меню</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial,sans-serif;
+            background:linear-gradient(135deg,#140b2d,#1f1147,#090915);
+            color:white;
+            min-height:100vh;
+        }
+
+        header{
+            display:flex;
+            align-items:center;
+            justify-content:flex-start;
+            gap:20px;
+            padding:20px 40px;
+            background:rgba(0,0,0,.45);
+            border-bottom:2px solid #00e5ff;
+            box-shadow:0 0 20px rgba(0,229,255,.3);
+        }
+
+        header img{
+            width:70px;
+            height:70px;
+            border-radius:12px;
+            box-shadow:0 0 15px #00e5ff;
+        }
+
+        header h1{
+            color:#ffe66d;
+            font-size:42px;
+            text-shadow:0 0 12px #ffe66d;
+        }
+
+        h2{
+            text-align:center;
+            margin:35px;
+            color:#00e5ff;
+            text-shadow:0 0 10px #00e5ff;
+        }
+
+        table{
+            width:95%;
+            margin:auto;
+            border-collapse:collapse;
+            background:rgba(20,20,40,.9);
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 0 20px rgba(0,229,255,.3);
+        }
+
+        th{
+            background:#00bcd4;
+            color:white;
+            padding:15px;
+            font-size:17px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid rgba(255,255,255,.1);
+        }
+
+        tr:hover{
+            background:rgba(255,255,255,.05);
+        }
+
+        .description{
+            max-width:350px;
+            text-align:left;
+        }
+
+        form{
+            display:inline;
+        }
+
+        button{
+            padding:8px 15px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            color:white;
+            font-weight:bold;
+            transition:.3s;
+            margin:3px;
+        }
+
+        .status-btn{
+            background:#00bcd4;
+        }
+
+        .status-btn:hover{
+            background:#00e5ff;
+            box-shadow:0 0 15px #00e5ff;
+        }
+
+        .delete-btn{
+            background:#ff2f6d;
+        }
+
+        .delete-btn:hover{
+            background:#ff4f86;
+            box-shadow:0 0 15px #ff2f6d;
+        }
+
+        footer{
+            margin-top:60px;
+            padding:25px;
+            text-align:center;
+            color:rgba(255,255,255,.35);
+            font-size:13px;
+            border-top:1px solid rgba(255,255,255,.08);
+        }
+    </style>
+
+</head>
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="CyberPizza">
+    <h1>CyberPizza</h1>
+</header>
+
+{% include '_admin_navigation.html' %}
+
+<h2>Перевірка меню</h2>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Назва</th>
+        <th>Опис</th>
+        <th>Ціна</th>
+        <th>Активна</th>
+        <th>Дія</th>
+    </tr>
+
+    {% for position in all_positions %}
+
+    <tr>
+
+        <td>{{ position.id }}</td>
+
+        <td>{{ position.name }}</td>
+
+        <td class="description">
+            {{ position.description }}
+        </td>
+
+        <td>{{ position.price }} грн</td>
+
+        <td>
+            {% if position.active %}
+                ✅ Так
+            {% else %}
+                ❌ Ні
+            {% endif %}
+        </td>
+
+        <td>
+
+            <form method="post">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="position_id" value="{{ position.id }}">
+                <input type="hidden" name="action" value="toggle">
+
+                <button class="status-btn">
+                    Змінити статус
+                </button>
+
+            </form>
+
+            <form method="post">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="position_id" value="{{ position.id }}">
+                <input type="hidden" name="action" value="delete">
+
+                <button class="delete-btn">
+                    Видалити
+                </button>
+
+            </form>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<footer>
+    © 2026 CyberPizza • Адміністративна панель ресторану.<br>
+    Усі продукти проходять контроль якості та відповідають міжнародним стандартам безпеки харчових продуктів.
+</footer>
+
+</body>
+</html>

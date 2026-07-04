@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberPizza</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f0c29,
+                    #302b63,
+                    #24243e
+                );
+
+            color: white;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.75);
+
+            backdrop-filter: blur(10px);
+
+            padding: 15px 30px;
+
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            border-bottom: 2px solid #00e5ff;
+
+            box-shadow:
+                0 0 15px #00e5ff,
+                0 0 30px #00e5ff33;
+        }
+
+        header img {
+            width: 65px;
+            height: 65px;
+
+            border-radius: 12px;
+        }
+
+        header h1 {
+            margin: 0;
+
+            color: #00e5ff;
+
+            text-shadow:
+                0 0 5px #00e5ff,
+                0 0 15px #00e5ff,
+                0 0 30px #00e5ff;
+
+            font-size: 34px;
+        }
+
+        .container {
+            flex: 1;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px;
+        }
+
+        .hero {
+            background: rgba(15, 15, 30, 0.88);
+
+            border: 1px solid #00e5ff;
+
+            border-radius: 20px;
+
+            padding: 40px;
+
+            width: 700px;
+            max-width: 90%;
+
+            box-shadow:
+                0 0 15px #00e5ff55,
+                0 0 35px #ff00ff22;
+        }
+
+        h2 {
+            margin-top: 0;
+
+            font-size: 38px;
+
+            text-shadow:
+                0 0 10px #ff00ff,
+                0 0 20px #ff00ff66;
+        }
+
+        p {
+            color: #d0d0d0;
+
+            font-size: 18px;
+
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .buttons a {
+            text-decoration: none;
+
+            padding: 14px 28px;
+
+            border-radius: 10px;
+
+            color: white;
+
+            font-weight: bold;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff00ff,
+                    #00e5ff
+                );
+
+            transition: 0.3s;
+        }
+
+        .buttons a:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 0 15px #ff00ff,
+                0 0 25px #00e5ff;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.6);
+
+            color: rgba(255,255,255,0.35);
+
+            text-align: center;
+
+            padding: 18px;
+
+            font-size: 12px;
+
+            border-top: 1px solid #00e5ff55;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="CyberPizza">
+    <h1>CyberPizza</h1>
+</header>
+
+<div class="container">
+
+    <div class="hero">
+
+        <h2>Ласкаво просимо до CyberPizza 🍕</h2>
+
+        <p>
+            Кіберпанк-піцерія майбутнього.
+            Замовляйте найкращі страви, переглядайте меню та
+            насолоджуйтесь атмосферою технологій і смаку.
+        </p>
+
+        <div class="buttons">
+            <a href="/login">Увійти</a>
+            <a href="/register">Реєстрація</a>
+            <a href="/menu">Меню</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    CyberPizza © 2026 • Всі страви готуються з перевірених продуктів.
+    Контроль якості здійснюється відповідно до вимог
+    Держпродспоживслужби України.
+</footer>
+
+</body>
+</html>
+

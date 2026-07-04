@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Усі користувачі</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial,sans-serif;
+            background:linear-gradient(135deg,#140b2d,#1f1147,#090915);
+            color:white;
+            min-height:100vh;
+        }
+
+        header{
+            display:flex;
+            align-items:center;
+            gap:20px;
+            padding:20px 40px;
+            background:rgba(0,0,0,.45);
+            border-bottom:2px solid #00e5ff;
+        }
+
+        header img{
+            width:70px;
+            height:70px;
+            border-radius:12px;
+            box-shadow:0 0 15px #00e5ff;
+        }
+
+        header h1{
+            color:#ffe66d;
+            font-size:42px;
+            text-shadow:0 0 12px #ffe66d;
+        }
+
+        h2{
+            margin:35px;
+            text-align:center;
+            color:#00e5ff;
+            text-shadow:0 0 10px #00e5ff;
+        }
+
+        table{
+            width:90%;
+            margin:auto;
+            border-collapse:collapse;
+            background:rgba(20,20,40,.9);
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 0 20px rgba(0,229,255,.3);
+        }
+
+        th{
+            background:#00bcd4;
+            padding:15px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid rgba(255,255,255,.08);
+        }
+
+        tr:hover{
+            background:rgba(255,255,255,.05);
+        }
+
+        footer{
+            margin-top:60px;
+            padding:25px;
+            text-align:center;
+            color:rgba(255,255,255,.35);
+            font-size:13px;
+            border-top:1px solid rgba(255,255,255,.08);
+        }
+
+    </style>
+
+</head>
+<body>
+
+<header>
+
+    <img src="{{ url_for('static', filename='logo.png') }}">
+
+    <h1>CyberPizza</h1>
+
+</header>
+
+{% include '_admin_navigation.html' %}
+
+<h2>Усі користувачі</h2>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Нікнейм</th>
+        <th>Email</th>
+    </tr>
+
+    {% for user in users %}
+
+    <tr>
+
+        <td>{{ user.id }}</td>
+
+        <td>{{ user.nickname }}</td>
+
+        <td>{{ user.email }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<footer>
+    © 2026 CyberPizza • Панель адміністратора.<br>
+    Інформація доступна лише адміністраторам системи.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Кошик замовлень</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+
+            background:
+                linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+
+            color: white;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            border-bottom: 2px solid #00e5ff;
+
+            box-shadow:
+                0 0 15px #00e5ff,
+                0 0 30px #00e5ff33;
+        }
+
+        header img {
+            width: 65px;
+            height: 65px;
+            border-radius: 12px;
+        }
+
+        header h1 {
+            margin: 0;
+
+            color: #00e5ff;
+
+            text-shadow:
+                0 0 5px #00e5ff,
+                0 0 15px #00e5ff,
+                0 0 30px #00e5ff;
+
+            font-size: 34px;
+        }
+
+        main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .basket-card {
+            max-width: 700px;
+            margin: auto;
+
+            background: rgba(15, 15, 30, 0.88);
+
+            border: 1px solid #00e5ff;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 0 15px #00e5ff55,
+                0 0 35px #ff00ff22;
+        }
+
+        h2 {
+            text-align: center;
+
+            color: white;
+
+            text-shadow:
+                0 0 10px #ff00ff,
+                0 0 20px #ff00ff66;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 12px 0;
+            padding: 15px;
+
+            background: rgba(255,255,255,0.05);
+
+            border-left: 4px solid #00e5ff;
+
+            border-radius: 8px;
+        }
+
+        .empty {
+            text-align: center;
+
+            background: rgba(15, 15, 30, 0.88);
+
+            max-width: 700px;
+
+            margin: auto;
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            border: 1px solid #ff00ff;
+
+            box-shadow:
+                0 0 15px #ff00ff55;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 15px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff00ff,
+                    #00e5ff
+                );
+
+            color: white;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 0 15px #ff00ff,
+                0 0 25px #00e5ff;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.6);
+
+            color: rgba(255,255,255,0.35);
+
+            text-align: center;
+
+            padding: 18px;
+
+            font-size: 12px;
+
+            border-top: 1px solid #00e5ff55;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="CyberPizza">
+    <h1>CyberPizza</h1>
+</header>
+
+<main>
+
+{% if basket %}
+
+<div class="basket-card">
+
+    <h2>Ваше замовлення</h2>
+
+    <ul>
+        {% for position in basket %}
+            <li>
+                <strong>{{ position }}</strong>
+                <br>
+                Кількість: {{ basket[position] }}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <input
+            type="submit"
+            value="Оформити замовлення"
+        >
+    </form>
+
+</div>
+
+{% else %}
+
+<div class="empty">
+    <h1>🛒 Ваш кошик порожній</h1>
+    <p>Додайте страви з меню CyberPizza.</p>
+</div>
+
+{% endif %}
+
+</main>
+
+<footer>
+    CyberPizza © 2026 • Всі страви готуються з перевірених продуктів.
+    Контроль якості здійснюється відповідно до вимог
+    Держпродспоживслужби України.
+</footer>
+
+</body>
+</html>
+

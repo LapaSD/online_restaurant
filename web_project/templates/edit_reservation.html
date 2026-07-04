@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування бронювання</title>
+
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+            background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+            color:white;
+            margin:0;
+        }
+
+        .card{
+            width:500px;
+            margin:80px auto;
+            background:rgba(20,20,35,.9);
+            padding:30px;
+            border-radius:15px;
+            border:1px solid #00e5ff;
+        }
+
+        h2{
+            text-align:center;
+            color:#00e5ff;
+        }
+
+        select,input{
+            width:100%;
+            padding:12px;
+            margin:12px 0;
+            border-radius:8px;
+            background:#222;
+            color:white;
+            border:1px solid #555;
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            color:white;
+            font-size:16px;
+            background:linear-gradient(90deg,#ff00ff,#00e5ff);
+        }
+
+        button:hover{
+            box-shadow:0 0 15px #00e5ff;
+        }
+    </style>
+</head>
+<body>
+
+{% include "_navigation.html" %}
+
+<div class="card">
+
+<h2>Редагування бронювання</h2>
+
+<form method="post">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <label>Тип столика</label>
+
+    <select name="table_type">
+
+        <option value="1-2"
+        {% if reservation.type_table=="1-2" %}selected{% endif %}>
+            1-2 людини
+        </option>
+
+        <option value="3-4"
+        {% if reservation.type_table=="3-4" %}selected{% endif %}>
+            3-4 людини
+        </option>
+
+        <option value="4+"
+        {% if reservation.type_table=="4+" %}selected{% endif %}>
+            Більше 4 людей
+        </option>
+
+    </select>
+
+    <input
+        type="datetime-local"
+        name="time"
+        value="{{ reservation.time_start.strftime('%Y-%m-%dT%H:%M') }}"
+        required
+    >
+
+    <button type="submit">
+        Зберегти зміни
+    </button>
+
+</form>
+
+</div>
+
+</body>
+</html>
